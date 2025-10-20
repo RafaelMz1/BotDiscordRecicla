@@ -1,0 +1,53 @@
+import discord
+from discord.ext import commands
+import random
+import os
+
+intents = discord.Intents.default()
+intents.members = True
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='?', intents=intents)
+
+
+@bot.event
+async def on_ready():
+    print(f'Logged in as {bot.user} (ID: {bot.user.id})')
+    print('------')
+
+
+@bot.command()
+async def idea(ctx):
+    ideas = [
+        "💡 Usa una botella reutilizable en lugar de botellas plásticas.",
+        "💡 Reutiliza frascos de vidrio para guardar cosas.",
+        "💡 Haz compost con restos de frutas y verduras.",
+        "💡 Usa bolsas de tela cuando vayas al supermercado.",
+        "💡 Dona la ropa que ya no usas.",
+        "💡 Usa papel por los dos lados antes de tirarlo.",
+        "💡 Lleva las pilas usadas a puntos de recolección.",
+        "💡 Compra productos en envases grandes para reducir residuos.",
+        "💡 Reutiliza cajas de cartón para guardar cosas.",
+        "💡 Prefiere productos sin tanto empaque."
+    ]
+
+    idea_random = random.choice(ideas)
+    await ctx.send(idea_random)
+
+@bot.command()
+async def tabla(ctx):
+    images = os.listdir("imagenesrecicla")
+    img_name = random.choice(images)
+    with open(f'imagenesrecicla/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+    await ctx.send(file=picture)
+
+
+
+@bot.command()
+async def choose(ctx, *choices: str):
+    await ctx.send(random.choice(choices))
+
+
+
+bot.run('token')
